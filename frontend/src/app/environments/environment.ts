@@ -1,4 +1,4 @@
 export const environment = {
 	production: "true",
-	apiUrl: "", // to add
+	apiUrl: "https://quotly-chat.onrender.com",
 };
