@@ -1,0 +1,62 @@
+<nav class="sidebar">
+	<div class="sidebar__header">
+		<app-search
+			class="sidebar__header-search-input"
+			searchTermName="chatSearch"
+		></app-search>
+	</div>
+	<div class="sidebar__chats chats">
+		<h2 class="chats__title">Chats</h2>
+		<ul class="chats__list">
+			<li
+				*ngFor="let chat of chatService.chats$ | async"
+				(click)="openChat(chat._id!)"
+				class="chats__item"
+			>
+				<img class="chats__item-image" [src]="chat.avatar" alt="avatar" />
+				<h3 class="chats__item-name">
+					{{ chat.firstName }} {{ chat.lastName }}
+				</h3>
+				<p *ngIf="chat.messages.length" class="chats__item-last-message">
+					{{ chat.messages[chat.messages.length - 1].text }}
+				</p>
+				<p *ngIf="chat.messages.length" class="chats__item-date">
+					{{ chat.messages[chat.messages.length - 1].createdAt | date }}
+				</p>
+				<div class="chats__item-options">
+					<button
+						class="chats__item-options-btn"
+						(click)="toggleOptions(chat._id!, $event)"
+					>
+						&vellip;
+					</button>
+					<div
+						class="chats__item-options-menu"
+						*ngIf="chat._id === selectedChatId"
+						appClickOutside
+						(clickOutside)="onClickOutside()"
+					>
+						<button (click)="removeChat(chat._id!)">Remove</button>
+						<button (click)="openChatDialogToUpdate(chat._id!)">Update</button>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</div>
+	<button (click)="createChat()" class="sidebar__add-chat-btn">Add chat</button>
+</nav>
+
+<app-dialog #newChatDialog title="Create New Chat" (confirm)="updateChat()">
+	<input
+		class="dialog__input"
+		type="text"
+		[(ngModel)]="createChatInput.firstName"
+		placeholder="First name"
+	/>
+	<input
+		class="dialog__input"
+		type="text"
+		[(ngModel)]="createChatInput.lastName"
+		placeholder="Last name"
+	/>
+</app-dialog>

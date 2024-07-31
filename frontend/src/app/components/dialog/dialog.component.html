@@ -1,0 +1,11 @@
+<div id="dialog" class="dialog">
+	<div class="dialog-content">
+		<span class="close" (click)="onCancel()">&times;</span>
+		<h2>{{ title }}</h2>
+		<ng-content></ng-content>
+		<div class="dialog__actions actions">
+			<button (click)="onCancel()" class="actions__cancel">Cancel</button>
+			<button (click)="onConfirm()" class="actions__confirm">Confirm</button>
+		</div>
+	</div>
+</div>

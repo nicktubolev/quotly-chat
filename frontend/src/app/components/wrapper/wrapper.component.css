@@ -1,0 +1,13 @@
+.chat-wrapper {
+	max-width: 1600px;
+	margin: 0 auto;
+	position: relative;
+	height: 100%;
+}
+
+@media screen and (min-width: 700px) {
+	.chat-wrapper {
+		display: flex;
+		overflow: hidden;
+	}
+}
